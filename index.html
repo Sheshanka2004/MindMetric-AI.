@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>MindMetric AI — Adaptive Reasoning Assessment</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#293952;--text:#edf3ff;--muted:#9fb0c8;--accent:#83aaff;--accent2:#b7ceff;--good:#6ed6a0;--bad:#ff8e98;--gold:#f2c879;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0%,#1b2d4b 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:var(--accent);color:#091326}button.secondary{background:#263650;color:var(--text);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--accent2);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1080px;margin:auto;padding:24px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#9bbcff,#5e83d9);display:grid;place-items:center;color:#091326;font-size:23px;font-weight:900}.brand h1{font-size:19px;margin:0}.brand p{margin:0;color:var(--muted);font-size:12px}.tag{border:1px solid var(--line);color:var(--muted);padding:6px 10px;border-radius:99px;font-size:12px}
+.hero{padding:30px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#182945,#111b2d);margin-bottom:18px}.eyebrow{color:var(--accent2);font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:800}.hero h2{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:10px 0}.hero p{color:var(--muted);max-width:720px;margin-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.card h3{margin:0 0 8px;font-size:18px}.muted{color:var(--muted)}.small{font-size:13px}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:13px;color:var(--muted);font-weight:700}.field select,.field input{width:100%;background:#0d1728;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{font-size:12px;padding:6px 10px;border-radius:99px;background:#20304b;color:#c7d8f7}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#0e192a;border:1px solid var(--line);padding:12px;border-radius:13px}.stat strong{display:block;font-size:22px}.stat span{color:var(--muted);font-size:12px}
+.hidden{display:none!important}.quizhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.timer{font-variant-numeric:tabular-nums;font-size:20px;font-weight:800;color:var(--gold);background:#2c261b;padding:8px 13px;border-radius:12px}.timer.warning{color:var(--bad);background:#351f2a}.progress{height:8px;background:#263650;border-radius:99px;overflow:hidden;margin:12px 0 20px}.progress>div{height:100%;background:linear-gradient(90deg,#7098ef,#b4cbff);width:0;transition:width .25s}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.qtext{font-size:clamp(19px,3vw,24px);font-weight:750;line-height:1.35;margin:10px 0 18px}.options{display:grid;gap:10px}.option{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#101b2d;cursor:pointer;text-align:left;color:var(--text);font-weight:500}.option:hover{border-color:#789de9}.option.selected{border-color:var(--accent);background:#1c2d4b}.option input{margin-top:4px;accent-color:#8fb0ff}.quiznav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#292519;color:#e8d6a9;border-radius:7px;font-size:13px;margin-top:16px}
+.resultscore{font-size:48px;font-weight:900;line-height:1.1}.barrow{display:grid;grid-template-columns:140px 1fr 55px;gap:10px;align-items:center;margin:12px 0;font-size:13px}.bar{height:10px;background:#27364c;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6f91df,#a8c2ff)}
+.review{border-top:1px solid var(--line);padding:15px 0}.review h4{margin:0 0 7px}.correct{color:var(--good)}.incorrect{color:var(--bad)}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding:22px}.top{align-items:flex-start}.tag{display:none}.stats{grid-template-columns:1fr 1fr 1fr}.barrow{grid-template-columns:105px 1fr 42px}.wrap{padding:16px 12px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">M</div><div><h1>MindMetric AI</h1><p>Adaptive reasoning assessment</p></div></div><div class="tag">Educational + assessment mode · v1.0</div></header>
+<section id="home">
+  <div class="hero"><div class="eyebrow">Think clearly. Measure carefully.</div><h2>Understand how you reason.</h2><p>Timed, adaptive practice across numerical, logical, verbal, spatial and abstract reasoning. Questions become harder or easier based on your answers. Your report separates performance from IQ: this application is not a standardized clinical IQ test.</p>
+    <div class="chips"><span class="chip">Adaptive difficulty</span><span class="chip">Timed sessions</span><span class="chip">Detailed explanations</span><span class="chip">Local progress history</span></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Configure an assessment</h3><p class="muted small">Choose the length and testing style. A mixed question pool is used for every session.</p>
+      <div class="field"><label for="length">Question count</label><select id="length"><option value="10">10 questions · quick</option><option value="20" selected>20 questions · standard</option><option value="30">30 questions · extended</option></select></div>
+      <div class="field"><label for="minutes">Time limit</label><select id="minutes"><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option></select></div>
+      <div class="field"><label for="mode">Mode</label><select id="mode"><option value="assessment" selected>Assessment — feedback at the end</option><option value="learning">Learning — explanation after each answer</option></select></div>
+      <div class="field"><label for="startLevel">Starting difficulty</label><select id="startLevel"><option value="1">Beginner</option><option value="2" selected>Intermediate</option><option value="3">Advanced</option></select></div>
+      <div class="actions"><button id="startBtn">Start assessment</button><button class="secondary" id="historyBtn">View history</button></div>
+    </div>
+    <div class="card"><h3>What is measured?</h3><p class="muted small">Scores describe performance on this question set, not a population-ranked IQ.</p>
+      <div class="stats"><div class="stat"><strong>5</strong><span>Reasoning domains</span></div><div class="stat"><strong>3</strong><span>Difficulty tiers</span></div><div class="stat"><strong>∞</strong><span>Practice attempts</span></div></div>
+      <h3 style="margin-top:22px">Assessment domains</h3><p class="small muted">Numerical · Formal logic · Verbal · Spatial · Abstract patterns</p>
+      <div class="notice">For a valid IQ score, use a professionally administered, validated test with appropriate age norms. No IQ conversion is provided here.</div>
+    </div>
+  </div>
+</section>
+<section id="quiz" class="hidden">
+  <div class="card">
+    <div class="quizhead"><div><div class="eyebrow" id="sessionLabel">Assessment</div><strong id="progressLabel">Question 1 of 10</strong></div><div class="timer" id="timer">20:00</div></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div class="qmeta"><span class="chip" id="domainChip"></span><span class="chip" id="levelChip"></span><span class="chip" id="typeChip"></span></div>
+    <div class="qtext" id="questionText"></div>
+    <div class="options" id="options"></div>
+    <div id="feedback" class="notice hidden"></div>
+    <div class="quiznav"><button class="secondary" id="prevBtn">Previous</button><div style="display:flex;gap:9px"><button class="ghost" id="skipBtn">Skip</button><button id="nextBtn">Next</button></div></div>
+    <p class="muted small" id="autosaveLabel">Your answers are held in this browser tab during this session.</p>
+  </div>
+</section>
+<section id="results" class="hidden">
+  <div class="hero"><div class="eyebrow">Assessment complete</div><h2>Your reasoning report</h2><div class="resultscore" id="scoreText">—</div><p id="scoreSub"></p><div class="stats"><div class="stat"><strong id="correctStat">—</strong><span>Correct</span></div><div class="stat"><strong id="timeStat">—</strong><span>Time used</span></div><div class="stat"><strong id="levelStat">—</strong><span>Final level</span></div></div></div>
+  <div class="grid"><div class="card"><h3>Domain performance</h3><div id="domainResults"></div></div><div class="card"><h3>Interpretation</h3><p id="interpretation" class="muted"></p><h3 style="margin-top:20px">Next steps</h3><p id="recommendation" class="muted"></p><div class="actions"><button id="downloadBtn" class="secondary">Download report</button><button id="againBtn">New assessment</button></div></div></div>
+  <div class="card" style="margin-top:16px"><h3>Answer review</h3><div id="reviewList"></div></div>
+  <div class="notice">This is an informal, locally generated reasoning assessment. It is not standardized, clinically validated, or suitable for diagnosing cognitive ability. Do not interpret this percentage as an IQ score or percentile.</div>
+</section>
+<section id="history" class="hidden"><div class="card"><div class="quizhead"><h3>Progress history</h3><button class="ghost" id="backHome">Back</button></div><div id="historyList" class="muted">No attempts saved yet.</div><div class="actions"><button class="secondary" id="clearHistory">Clear local history</button></div><p class="muted small">History is stored only in this browser using localStorage. It is not uploaded to a server.</p></div></section>
+<footer>MindMetric AI · Educational reasoning tool · Your data stays in this browser</footer>
+</div>
+<script>
+const BANK = [
+{id:"n1",d:"Numerical",l:1,t:"single",q:"What is the next number? 3, 6, 12, 24, __",o:["36","42","48","54"],a:2,e:"Each term is multiplied by 2: 24 × 2 = 48."},
+{id:"n2",d:"Numerical",l:1,t:"single",q:"A notebook costs ₹40. What is the cost of 3 notebooks at the same price?",o:["₹100","₹110","₹120","₹140"],a:2,e:"3 × ₹40 = ₹120."},
+{id:"n3",d:"Numerical",l:2,t:"single",q:"A value rises by 25% and then falls by 20%. What is the net change?",o:["5% increase","No change","5% decrease","10% increase"],a:1,e:"100 becomes 125, then 125 × 0.8 = 100. The net change is zero."},
+{id:"n4",d:"Numerical",l:2,t:"single",q:"Five identical pumps fill a tank in 12 hours. At the same rate, how long would 8 pumps take?",o:["6 hours","7.5 hours","8 hours","9.6 hours"],a:1,e:"Total work is 5 × 12 = 60 pump-hours. 60 ÷ 8 = 7.5 hours."},
+{id:"n5",d:"Numerical",l:3,t:"single",q:"A sequence follows a consistent rule: 2, 5, 11, 23, 47, __. What is next?",o:["91","93","95","97"],a:2,e:"Each term is doubled and 1 is added. 47 × 2 + 1 = 95."},
+{id:"n6",d:"Numerical",l:3,t:"single",q:"A mixture contains acid and water in the ratio 3:5. If 16 L of water is added to 32 L of the mixture, what is the new acid:water ratio?",o:["1:3","3:7","2:5","3:8"],a:0,e:"Initially acid = 12 L and water = 20 L. After adding 16 L water: 12:36 = 1:3."},
+{id:"l1",d:"Formal logic",l:1,t:"single",q:"All tulips are plants. Which statement must be true?",o:["All plants are tulips","Some plants are not tulips","Every tulip is a plant","No tulips are plants"],a:2,e:"The premise directly states that every tulip belongs to the set of plants."},
+{id:"l2",d:"Formal logic",l:2,t:"single",q:"If a device is certified, it passed inspection. This device did not pass inspection. What follows?",o:["It is certified","It is not certified","It may be certified","It passed a different inspection"],a:1,e:"This is modus tollens: if certified implies passed, not passed implies not certified."},
+{id:"l3",d:"Formal logic",l:2,t:"multi",q:"Which expressions are equivalent to P → Q? Select all that apply.",o:["¬P ∨ Q","¬Q → ¬P","Q → P","P ∧ Q"],a:[0,1],e:"An implication is equivalent to its contrapositive and to ¬P ∨ Q. The converse is not equivalent."},
+{id:"l4",d:"Formal logic",l:3,t:"single",q:"Exactly one of A or B is true. If A is true, C is false. If B is true, C is true. What must be true?",o:["C is true","C is false","A and B are true","Nothing can be inferred"],a:3,e:"The premises do not determine whether A or B is true, so C could be false or true."},
+{id:"l5",d:"Formal logic",l:3,t:"single",q:"All K are M. No M are R. Some S are K. Which conclusion follows?",o:["Some S are not R","All S are M","Some R are K","No S are K"],a:0,e:"Those S that are K must be M, and no M are R. Therefore some S are not R."},
+{id:"v1",d:"Verbal",l:1,t:"single",q:"Choose the closest meaning of 'concise'.",o:["Brief","Confusing","Decorative","Uncertain"],a:0,e:"Concise means brief and expressed in few words."},
+{id:"v2",d:"Verbal",l:2,t:"single",q:"Blueprint is to building as score is to __.",o:["Orchestra","Composition","Audience","Instrument"],a:1,e:"A blueprint guides construction of a building; a score guides performance of a composition."},
+{id:"v3",d:"Verbal",l:2,t:"single",q:"Choose the pair with the same relationship as SCARCE : ABUNDANT.",o:["Fragile : Delicate","Opaque : Transparent","Rapid : Swift","Ancient : Historic"],a:1,e:"Scarce and abundant are opposites; opaque and transparent are also opposites."},
+{id:"v4",d:"Verbal",l:3,t:"single",q:"'A claim is tenable' most nearly means the claim is __.",o:["Impossible to test","Capable of being defended","Widely popular","Already disproved"],a:1,e:"Tenable means defensible or capable of being maintained."},
+{id:"s1",d:"Spatial",l:1,t:"single",q:"An arrow points north. It is rotated 90° clockwise, then 180° anticlockwise. Which way does it point?",o:["North","East","South","West"],a:3,e:"North → East after 90° clockwise; then 180° anticlockwise gives West."},
+{id:"s2",d:"Spatial",l:2,t:"single",q:"A square sheet is folded once vertically and once horizontally. A hole is punched through all layers away from the folds. How many holes appear when fully unfolded?",o:["2","4","6","8"],a:1,e:"Two folds create four layers. One punch through all layers creates four symmetric holes."},
+{id:"s3",d:"Spatial",l:3,t:"single",q:"A cube has opposite face pairs A–D, B–E and C–F. If A is on top and B is in front, which face cannot be on the right?",o:["C","D","E","F"],a:1,e:"D is opposite A, so it cannot be adjacent to A and cannot be on the right."},
+{id:"a1",d:"Abstract",l:1,t:"single",q:"Find the missing term: AB, CD, EF, __",o:["FG","GH","GI","HI"],a:1,e:"Each pair advances by two letters: AB, CD, EF, GH."},
+{id:"a2",d:"Abstract",l:2,t:"single",q:"Find the next number: 1, 4, 10, 22, 46, __",o:["88","90","92","94"],a:3,e:"Each term is doubled and 2 is added: 46 × 2 + 2 = 94."},
+{id:"a3",d:"Abstract",l:2,t:"single",q:"In each row, the third number is formed by the same rule: (2, 3 → 13), (4, 2 → 20), (5, 3 → ?).",o:["28","30","32","34"],a:2,e:"The third number is the sum of the squares: 2²+3²=13; 4²+2²=20; 5²+3²=34. Correct answer is 34.",fix:3},
+{id:"a4",d:"Abstract",l:3,t:"single",q:"Find the next term: 2, 3, 5, 9, 17, 33, __",o:["49","57","65","66"],a:2,e:"Differences double: +1, +2, +4, +8, +16, so next is +32: 33 + 32 = 65."},
+{id:"a5",d:"Abstract",l:3,t:"multi",q:"Which numbers have an odd number of positive divisors? Select all that apply.",o:["36","48","64","72"],a:[0,2],e:"Only perfect squares have an odd number of divisors. 36 and 64 are perfect squares."}
+,
+{id:"n7",d:"Numerical",l:2,t:"single",q:"A cyclist covers 18 km in 45 minutes at a constant speed. How far will the cyclist travel in 2 hours?",o:["36 km","42 km","48 km","54 km"],a:2,e:"18 km in 0.75 h is 24 km/h. In 2 h, the distance is 48 km."},
+{id:"n8",d:"Numerical",l:3,t:"single",q:"A sum is divided among A, B and C in the ratio 2:3:5. If C receives ₹240 more than A, what is the total sum?",o:["₹600","₹720","₹800","₹960"],a:2,e:"The difference is 3 ratio-parts = ₹240, so one part is ₹80. Total is 10 parts = ₹800."},
+{id:"l6",d:"Formal logic",l:1,t:"truefalse",q:"If every member of set A belongs to set B, then A is a subset of B.",o:["True","False"],a:0,e:"That is the definition of A being a subset of B."},
+{id:"l7",d:"Formal logic",l:3,t:"single",q:"If either R or S (or both) is true, and R is false, what must follow?",o:["S is true","S is false","R and S are both true","No conclusion about S"],a:0,e:"The inclusive disjunction R ∨ S is true. Since R is false, S must be true."},
+{id:"v5",d:"Verbal",l:3,t:"single",q:"'Equivocal' most nearly means:",o:["Unambiguous","Open to more than one interpretation","Entirely false","Highly persuasive"],a:1,e:"Equivocal means ambiguous or having more than one possible interpretation."},
+{id:"s4",d:"Spatial",l:3,t:"single",q:"A cube is painted on every face and cut into 4 × 4 × 4 equal cubes. How many small cubes have exactly one painted face?",o:["16","24","32","36"],a:1,e:"Exactly one painted face occurs on the interior of each large face: 6 × (4−2)² = 24."},
+{id:"a6",d:"Abstract",l:1,t:"single",q:"Which item does not belong: 9, 16, 25, 36, 48?",o:["9","16","36","48"],a:3,e:"9, 16, 25 and 36 are perfect squares; 48 is not."},
+{id:"a7",d:"Abstract",l:3,t:"single",q:"Find the next term: 3, 7, 15, 31, 63, __",o:["95","111","127","129"],a:2,e:"Each term is doubled and 1 is added. 63 × 2 + 1 = 127."}
+];
+// Fix the deliberately cross-checked answer key for a3 to option D (34).
+BANK.find(q=>q.id==="a3").a=3;
+const $=id=>document.getElementById(id);
+let session=null, tick=null, lastReport=null;
+const domains=["Numerical","Formal logic","Verbal","Spatial","Abstract"];
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function pickQuestions(count,start){
+ let pool=shuffle(BANK), selected=[], used=new Set(), level=start;
+ // Interleave domains while adapting level after each response.
+ for(let i=0;i<count;i++){
+   let domain=domains[i%domains.length];
+   let candidates=pool.filter(q=>q.d===domain&&!used.has(q.id)&&Math.abs(q.l-level)<=1);
+   if(!candidates.length)candidates=pool.filter(q=>q.d===domain&&!used.has(q.id));
+   if(!candidates.length)candidates=pool.filter(q=>!used.has(q.id));
+   let q=candidates[0]; if(!q)break; selected.push({...q,servedLevel:level});used.add(q.id);
+ }
+ return selected;
+}
+function show(id){["home","quiz","results","history"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function start(){
+ const count=+$("length").value, mins=+$("minutes").value, mode=$("mode").value, level=+$("startLevel").value;
+ const questions=pickQuestions(count,level);
+ session={questions,index:0,answers:{},level,mode,totalSeconds:mins*60,remaining:mins*60,start:Date.now(),ended:false};
+ show("quiz");$("sessionLabel").textContent=mode==="learning"?"Learning session":"Timed assessment";
+ render();clearInterval(tick);tick=setInterval(clock,1000);clock();
+}
+function clock(){
+ if(!session||session.ended)return;
+ session.remaining=Math.max(0,session.remaining-1);
+ const m=String(Math.floor(session.remaining/60)).padStart(2,"0"),s=String(session.remaining%60).padStart(2,"0");
+ $("timer").textContent=m+":"+s;$("timer").classList.toggle("warning",session.remaining<=60);
+ if(session.remaining<=0)finish(true);
+}
+function current(){return session.questions[session.index]}
+function selected(q){return session.answers[q.id]??(q.t==="multi"?[]:null)}
+function render(){
+ const q=current(); if(!q)return finish(false);
+ $("progressLabel").textContent=`Question ${session.index+1} of ${session.questions.length}`;
+ $("progressFill").style.width=`${(session.index/session.questions.length)*100}%`;
+ $("domainChip").textContent=q.d;$("levelChip").textContent=["","Beginner","Intermediate","Expert"][q.servedLevel||q.l];$("typeChip").textContent=q.t==="multi"?"Select all that apply":(q.t==="truefalse"?"True / False":"Select one");
+ $("questionText").textContent=q.q;$("options").innerHTML="";
+ const val=selected(q);
+ q.o.forEach((opt,i)=>{
+   const lab=document.createElement("label");lab.className="option"+((q.t==="multi"?val.includes(i):val===i)?" selected":"");
+   const inp=document.createElement("input");inp.type=q.t==="multi"?"checkbox":"radio";inp.name="answer";inp.checked=q.t==="multi"?val.includes(i):val===i;
+   inp.addEventListener("change",()=>choose(i,inp.checked));
+   const span=document.createElement("span");span.textContent=String.fromCharCode(65+i)+". "+opt;
+   lab.append(inp,span);$("options").append(lab);
+ });
+ $("prevBtn").disabled=session.index===0;$("nextBtn").textContent=session.index===session.questions.length-1?"Finish":"Next";
+ $("feedback").classList.add("hidden");
+ if(session.mode==="learning"&&session.answers[q.id]!==undefined)showFeedback(q);
+}
+function choose(i,checked){
+ const q=current();
+ if(q.t==="multi"){let a=selected(q);a=checked?[...a,i]:a.filter(x=>x!==i);session.answers[q.id]=a;}
+ else session.answers[q.id]=i;
+ renderOptionsOnly();
+ if(session.mode==="learning" && (q.t!=="multi" || checked))showFeedback(q);
+}
+function renderOptionsOnly(){
+ const q=current(),val=selected(q);
+ [...$("options").children].forEach((lab,i)=>{lab.classList.toggle("selected",q.t==="multi"?val.includes(i):val===i);lab.querySelector("input").checked=q.t==="multi"?val.includes(i):val===i;});
+}
+function isCorrect(q,v){
+ if(v===undefined)return false;
+ const a=Array.isArray(q.a)?q.a:[q.a],b=Array.isArray(v)?v:[v];
+ return a.length===b.length&&a.every(x=>b.includes(x));
+}
+function showFeedback(q){
+ const ok=isCorrect(q,selected(q));$("feedback").classList.remove("hidden");
+ $("feedback").textContent=(ok?"Correct. ":"Not quite. ")+q.e;
+}
+function adaptAfterCurrent(){
+ const q=current(),v=selected(q);
+ if(v===undefined || (Array.isArray(v)&&!v.length)) return;
+ session.level=isCorrect(q,v)?Math.min(3,session.level+1):Math.max(1,session.level-1);
+ const nextIndex=session.index+1;
+ if(nextIndex>=session.questions.length)return;
+ const domain=domains[nextIndex%domains.length];
+ const used=new Set(session.questions.slice(0,nextIndex).map(x=>x.id));
+ const candidates=shuffle(BANK.filter(x=>x.d===domain&&!used.has(x.id)));
+ if(candidates.length){
+   candidates.sort((a,b)=>Math.abs(a.l-session.level)-Math.abs(b.l-session.level));
+   session.questions[nextIndex]={...candidates[0],servedLevel:session.level};
+ }
+}
+$("prevBtn").onclick=()=>{if(session.index>0){session.index--;render()}};
+$("nextBtn").onclick=()=>{adaptAfterCurrent();if(session.index<session.questions.length-1){session.index++;render()}else finish(false)};
+$("skipBtn").onclick=()=>{if(session.index<session.questions.length-1){session.index++;render()}else finish(false)};
+function finish(timeout){
+ if(!session||session.ended)return;session.ended=true;clearInterval(tick);
+ const elapsed=Math.round((Date.now()-session.start)/1000), rows=session.questions.map(q=>({q,answer:selected(q),correct:isCorrect(q,selected(q))}));
+ const correct=rows.filter(x=>x.correct).length, pct=Math.round(correct/rows.length*100);
+ const by={};domains.forEach(d=>{const a=rows.filter(x=>x.q.d===d);by[d]={n:a.length,c:a.filter(x=>x.correct).length,p:a.length?Math.round(a.filter(x=>x.correct).length/a.length*100):0}});
+ const levels=rows.map(x=>x.q.servedLevel||x.q.l),finalLevel=levels.length?["Beginner","Intermediate","Advanced","Expert"][Math.min(3,Math.max(0,session.level-1))]:"—";
+ lastReport={date:new Date().toISOString(),correct,total:rows.length,pct,elapsed,timeout,by,rows,mode:session.mode,finalLevel};
+ const hist=JSON.parse(localStorage.getItem("mindmetric_history")||"[]");hist.unshift({date:lastReport.date,correct,total:rows.length,pct,elapsed,mode:session.mode});localStorage.setItem("mindmetric_history",JSON.stringify(hist.slice(0,50)));
+ $("scoreText").textContent=`${correct}/${rows.length} · ${pct}%`;$("scoreSub").textContent=timeout?"Time expired. Unanswered questions were marked incorrect.":"Assessment submitted.";
+ $("correctStat").textContent=`${correct}/${rows.length}`;$("timeStat").textContent=formatTime(elapsed);$("levelStat").textContent=finalLevel;
+ $("domainResults").innerHTML=domains.map(d=>`<div class="barrow"><span>${d}</span><div class="bar"><i style="width:${by[d].p}%"></i></div><strong>${by[d].n?by[d].p+"%":"—"}</strong></div>`).join("");
+ $("interpretation").textContent=pct>=85?"High accuracy on this particular question set. Review the domain breakdown and remember that this is not an IQ estimate.":pct>=65?"Moderate-to-strong accuracy on this question set. Your domain profile can help guide practice.":"This set identified opportunities for practice. Review explanations and try another balanced session.";
+ const weak=domains.filter(d=>by[d].n&&by[d].p<60),strong=domains.filter(d=>by[d].n&&by[d].p>=80);
+ $("recommendation").textContent=(weak.length?"Prioritize practice in: "+weak.join(", ")+". ":"")+(strong.length?"Current relative strengths: "+strong.join(", ")+". ":"")+"Try a new session with a different question mix. Results are not comparable to standardized norms.";
+ $("reviewList").innerHTML=rows.map((r,i)=>`<div class="review"><h4>${i+1}. ${escapeHTML(r.q.q)} <span class="${r.correct?"correct":"incorrect"}">${r.correct?"✓ Correct":"✗ Incorrect / unanswered"}</span></h4><div class="small muted">Your answer: ${answerText(r.q,r.answer)} · Correct answer: ${answerText(r.q,r.q.a)}</div><p class="small">${escapeHTML(r.q.e)}</p></div>`).join("");
+ show("results");
+}
+function answerText(q,v){if(v===undefined||v===null||(Array.isArray(v)&&!v.length))return"Not answered";return (Array.isArray(v)?v:[v]).map(i=>String.fromCharCode(65+i)+". "+q.o[i]).join("; ")}
+function formatTime(s){return `${Math.floor(s/60)}m ${s%60}s`}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function reportText(){let r=lastReport;return `MINDMETRIC AI — REASONING REPORT\nDate: ${new Date(r.date).toLocaleString()}\nScore: ${r.correct}/${r.total} (${r.pct}%)\nTime used: ${formatTime(r.elapsed)}\nMode: ${r.mode}\n\nDOMAIN PERFORMANCE\n${domains.map(d=>`${d}: ${r.by[d].n?r.by[d].c+"/"+r.by[d].n+" ("+r.by[d].p+"%)":"Not tested"}`).join("\n")}\n\nThis informal assessment is not standardized and does not produce an IQ score or percentile.`}
+$("downloadBtn").onclick=()=>{const blob=new Blob([reportText()],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mindmetric-reasoning-report.txt";a.click();URL.revokeObjectURL(a.href)};
+$("startBtn").onclick=start;$("againBtn").onclick=()=>{show("home")};$("historyBtn").onclick=()=>{renderHistory();show("history")};$("backHome").onclick=()=>show("home");
+function renderHistory(){const h=JSON.parse(localStorage.getItem("mindmetric_history")||"[]");$("historyList").innerHTML=h.length?h.map(x=>`<div class="review"><strong>${new Date(x.date).toLocaleString()}</strong><div class="muted small">${x.correct}/${x.total} · ${x.pct}% · ${formatTime(x.elapsed)} · ${x.mode}</div></div>`).join(""):"No attempts saved yet."}
+$("clearHistory").onclick=()=>{if(confirm("Delete all MindMetric history stored in this browser?")){localStorage.removeItem("mindmetric_history");renderHistory()}};
+</script>
+</body></html>
